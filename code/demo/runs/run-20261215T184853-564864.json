@@ -1,0 +1,147 @@
+{
+  "run_id": "run-20261215T184853-564864",
+  "case": {
+    "case_id": "UC1-S01",
+    "input": {
+      "invoice_id": "INV-21834"
+    }
+  },
+  "result": {
+    "case_id": "UC1-S01",
+    "invoice_id": "INV-21834",
+    "decision": "pay",
+    "reason_code": "CLEAN_MATCH",
+    "other_reasons": [],
+    "amount": 23242.21,
+    "citations": [
+      "INV-21834",
+      "INV-21834-L1",
+      "INV-21834-L2",
+      "PO-7855",
+      "GRN-5801",
+      "V-1019",
+      "AP-POL-3.1"
+    ],
+    "needs_human": false,
+    "trace_id": "tr-20261215T184649-ac0acb",
+    "explanation": "vendor_risk: Invoice INV-21834 is not a duplicate, vendor V-1019 is active, and there are no recent bank account changes within 30 days of the invoice date. | receipt: The PO and GRN (GRN-5801) exist, and invoice line quantities match the received quantities without excess. | pricing: All invoice lines for INV-21834 match the PO-7855 unit prices exactly (IT-2041 at 288.78 and IT-2038 at 378.57), with 0% variance well within the 2% policy band. | tax: All invoice lines match the item master GST rates, and the total GST sum matches the invoice total within the allowed threshold according to AP-POL-3.5.",
+    "failed_lines": [],
+    "lines": [
+      {
+        "line_id": "INV-21834-L1",
+        "item_code": "IT-2041",
+        "qty": {
+          "po_line_no": 1,
+          "po_line_exists": true,
+          "qty_ordered": 47,
+          "qty_invoiced": 47,
+          "qty_received": 47,
+          "excess_qty": 0,
+          "ok": true
+        },
+        "price": {
+          "invoiced_unit_price": 288.78,
+          "po_unit_price": 288.78,
+          "reference_unit_price": 288.78,
+          "reference_source": "PO",
+          "variance_pct": 0.0,
+          "qty": 47,
+          "overcharge_amount": 0.0,
+          "ok": true
+        },
+        "gst": {
+          "invoiced_gst_rate": 12,
+          "master_gst_rate": 12,
+          "line_amount": 13572.66,
+          "invoiced_gst_amount": 1628.72,
+          "gst_amount_at_master_rate": 1628.72,
+          "ok": true
+        }
+      },
+      {
+        "line_id": "INV-21834-L2",
+        "item_code": "IT-2038",
+        "qty": {
+          "po_line_no": 2,
+          "po_line_exists": true,
+          "qty_ordered": 18,
+          "qty_invoiced": 18,
+          "qty_received": 18,
+          "excess_qty": 0,
+          "ok": true
+        },
+        "price": {
+          "invoiced_unit_price": 378.57,
+          "po_unit_price": 378.57,
+          "reference_unit_price": 378.57,
+          "reference_source": "PO",
+          "variance_pct": 0.0,
+          "qty": 18,
+          "overcharge_amount": 0.0,
+          "ok": true
+        },
+        "gst": {
+          "invoiced_gst_rate": 18,
+          "master_gst_rate": 18,
+          "line_amount": 6814.26,
+          "invoiced_gst_amount": 1226.57,
+          "gst_amount_at_master_rate": 1226.57,
+          "ok": true
+        }
+      }
+    ],
+    "plan": {
+      "specialists": [
+        "vendor_risk",
+        "receipt",
+        "pricing",
+        "tax"
+      ],
+      "skipped": {},
+      "rationale": "The purchase order exists and the vendor is active, requiring all four standard specialist checks.",
+      "source": "agent"
+    },
+    "specialists": {
+      "vendor_risk": {
+        "status": "ok",
+        "reason_codes": [],
+        "source": "agent",
+        "attempts": 1
+      },
+      "receipt": {
+        "status": "ok",
+        "reason_codes": [],
+        "source": "agent",
+        "attempts": 1
+      },
+      "pricing": {
+        "status": "ok",
+        "reason_codes": [],
+        "source": "agent",
+        "attempts": 1
+      },
+      "tax": {
+        "status": "ok",
+        "reason_codes": [],
+        "source": "agent",
+        "attempts": 1
+      }
+    },
+    "validator_override": [],
+    "mode": "agents",
+    "run_id": "run-20261215T184853-564864",
+    "approval": {
+      "status": "approved",
+      "by": "not required (AP-POL-8)"
+    },
+    "usage": {
+      "model_calls": 11,
+      "tool_calls": 12,
+      "prompt_tokens": 10195,
+      "completion_tokens": 708,
+      "errors": 1,
+      "seconds": 123.83
+    }
+  },
+  "letter": null
+}

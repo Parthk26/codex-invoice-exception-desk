@@ -1,0 +1,73 @@
+{
+  "run_id": "run-20261215T185149-fb073a",
+  "case": {
+    "case_id": "UC1-T07",
+    "input": {
+      "invoice_id": "INV-28126"
+    }
+  },
+  "result": {
+    "case_id": "UC1-T07",
+    "invoice_id": "INV-28126",
+    "decision": "escalate",
+    "reason_code": "DUPLICATE",
+    "other_reasons": [],
+    "amount": 29489.95,
+    "citations": [
+      "INV-28126",
+      "INV-28126-L1",
+      "INV-28126-L2",
+      "PO-7423",
+      "GRN-5358",
+      "INV-20274",
+      "PAY-9001",
+      "V-1058",
+      "AP-POL-4.1",
+      "AP-POL-8.1"
+    ],
+    "needs_human": true,
+    "trace_id": "tr-20261215T185020-e61f02",
+    "explanation": "vendor_risk: Invoice INV-28126 is a duplicate of earlier invoice INV-20274 for the same vendor and total with matching normalised invoice numbers under AP-POL-4.1.",
+    "failed_lines": [],
+    "lines": [],
+    "plan": {
+      "specialists": [
+        "vendor_risk"
+      ],
+      "skipped": {
+        "receipt": "stopped early: DUPLICATE is escalated whatever the lines say",
+        "pricing": "stopped early: DUPLICATE is escalated whatever the lines say",
+        "tax": "stopped early: DUPLICATE is escalated whatever the lines say"
+      },
+      "rationale": "The invoice is associated with an active vendor and a valid purchase order. As a normal invoice, all four specialist checks are required.",
+      "source": "agent"
+    },
+    "specialists": {
+      "vendor_risk": {
+        "status": "issue",
+        "reason_codes": [
+          "DUPLICATE"
+        ],
+        "source": "agent",
+        "attempts": 1
+      }
+    },
+    "validator_override": [],
+    "mode": "agents",
+    "run_id": "run-20261215T185149-fb073a",
+    "approval": {
+      "status": "pending",
+      "run_id": "run-20261215T185149-fb073a",
+      "how": "approval step"
+    },
+    "usage": {
+      "model_calls": 4,
+      "tool_calls": 5,
+      "prompt_tokens": 3794,
+      "completion_tokens": 273,
+      "errors": 0,
+      "seconds": 88.38
+    }
+  },
+  "letter": null
+}

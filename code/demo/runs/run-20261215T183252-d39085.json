@@ -1,0 +1,193 @@
+{
+  "run_id": "run-20261215T183252-d39085",
+  "case": {
+    "case_id": "UC1-T11",
+    "input": {
+      "invoice_id": "INV-20813"
+    }
+  },
+  "result": {
+    "case_id": "UC1-T11",
+    "invoice_id": "INV-20813",
+    "decision": "hold",
+    "reason_code": "PRICE_VARIANCE",
+    "other_reasons": [],
+    "amount": 86023.81,
+    "citations": [
+      "INV-20813",
+      "INV-20813-L1",
+      "INV-20813-L2",
+      "INV-20813-L3",
+      "PO-7817",
+      "GRN-5802",
+      "V-1005",
+      "AP-POL-3.3",
+      "AP-POL-8.1"
+    ],
+    "needs_human": true,
+    "trace_id": "tr-20261215T183022-1f6046",
+    "explanation": "vendor_risk: Invoice INV-20813 is not a duplicate, vendor V-1005 is active, and the bank account change was outside the 30-day window. | receipt: All invoice quantities for INV-20813 match the goods received under GRN-5802 for purchase order PO-7817 with no excess quantities billed. | pricing: Line INV-20813-L3 has unit price 477.66 against PO price 450.62, giving a variance of 6.0% which exceeds the 2% tolerance. | tax: All invoice line GST rates match the item master rates, and the total invoice GST of 10240.40 matches the sum of line GST amounts.",
+    "failed_lines": [
+      "INV-20813-L3"
+    ],
+    "lines": [
+      {
+        "line_id": "INV-20813-L1",
+        "item_code": "IT-2041",
+        "qty": {
+          "po_line_no": 1,
+          "po_line_exists": true,
+          "qty_ordered": 37,
+          "qty_invoiced": 37,
+          "qty_received": 37,
+          "excess_qty": 0,
+          "ok": true
+        },
+        "price": {
+          "invoiced_unit_price": 279.83,
+          "po_unit_price": 279.83,
+          "reference_unit_price": 279.83,
+          "reference_source": "PO",
+          "variance_pct": 0.0,
+          "qty": 37,
+          "overcharge_amount": 0.0,
+          "ok": true
+        },
+        "gst": {
+          "invoiced_gst_rate": 12,
+          "master_gst_rate": 12,
+          "line_amount": 10353.71,
+          "invoiced_gst_amount": 1242.45,
+          "gst_amount_at_master_rate": 1242.45,
+          "ok": true
+        }
+      },
+      {
+        "line_id": "INV-20813-L2",
+        "item_code": "IT-2121",
+        "qty": {
+          "po_line_no": 2,
+          "po_line_exists": true,
+          "qty_ordered": 51,
+          "qty_invoiced": 51,
+          "qty_received": 51,
+          "excess_qty": 0,
+          "ok": true
+        },
+        "price": {
+          "invoiced_unit_price": 908.3,
+          "po_unit_price": 908.3,
+          "reference_unit_price": 908.3,
+          "reference_source": "PO",
+          "variance_pct": 0.0,
+          "qty": 51,
+          "overcharge_amount": 0.0,
+          "ok": true
+        },
+        "gst": {
+          "invoiced_gst_rate": 12,
+          "master_gst_rate": 12,
+          "line_amount": 46323.3,
+          "invoiced_gst_amount": 5558.8,
+          "gst_amount_at_master_rate": 5558.8,
+          "ok": true
+        }
+      },
+      {
+        "line_id": "INV-20813-L3",
+        "item_code": "IT-2143",
+        "qty": {
+          "po_line_no": 3,
+          "po_line_exists": true,
+          "qty_ordered": 40,
+          "qty_invoiced": 40,
+          "qty_received": 40,
+          "excess_qty": 0,
+          "ok": true
+        },
+        "price": {
+          "invoiced_unit_price": 477.66,
+          "po_unit_price": 450.62,
+          "reference_unit_price": 450.62,
+          "reference_source": "PO",
+          "variance_pct": 6.0,
+          "qty": 40,
+          "overcharge_amount": 1081.6,
+          "ok": false
+        },
+        "gst": {
+          "invoiced_gst_rate": 18,
+          "master_gst_rate": 18,
+          "line_amount": 19106.4,
+          "invoiced_gst_amount": 3439.15,
+          "gst_amount_at_master_rate": 3439.15,
+          "ok": true
+        }
+      }
+    ],
+    "plan": {
+      "specialists": [
+        "vendor_risk",
+        "receipt",
+        "pricing",
+        "tax"
+      ],
+      "skipped": {},
+      "rationale": "The vendor is active and a Purchase Order exists, so all four specialist checks are required for standard invoice processing.",
+      "source": "agent"
+    },
+    "specialists": {
+      "vendor_risk": {
+        "status": "ok",
+        "reason_codes": [],
+        "source": "agent",
+        "attempts": 1
+      },
+      "receipt": {
+        "status": "ok",
+        "reason_codes": [],
+        "source": "agent",
+        "attempts": 1
+      },
+      "pricing": {
+        "status": "issue",
+        "reason_codes": [
+          "PRICE_VARIANCE"
+        ],
+        "source": "agent",
+        "attempts": 1
+      },
+      "tax": {
+        "status": "ok",
+        "reason_codes": [],
+        "source": "agent",
+        "attempts": 1
+      }
+    },
+    "validator_override": [],
+    "mode": "agents",
+    "vendor_letter": {
+      "subject": "Invoice on Hold: VEN/1448 (PO-7817 / INV-20813)",
+      "source": "llm"
+    },
+    "run_id": "run-20261215T183252-d39085",
+    "approval": {
+      "status": "pending",
+      "run_id": "run-20261215T183252-d39085",
+      "how": "approval step"
+    },
+    "usage": {
+      "model_calls": 11,
+      "tool_calls": 13,
+      "prompt_tokens": 11508,
+      "completion_tokens": 1017,
+      "errors": 0,
+      "seconds": 149.23
+    }
+  },
+  "letter": {
+    "subject": "Invoice on Hold: VEN/1448 (PO-7817 / INV-20813)",
+    "body": "Dear Venkatesh Engineering Works Pvt Ltd Team,\n\nHope this email finds you well.\n\nWe are writing to inform you that invoice VEN/1448 (our reference INV-20813, dated 2026-09-28, against PO PO-7817, with a total of ₹86,023.81) is currently on hold due to a discrepancy on the following line:\n\n* **Line ID:** INV-20813-L3 (Item: IT-2143)\n  * **Problem:** unit price\n  * **Expected:** ₹450.62 (PO)\n  * **Invoiced:** ₹477.66\n\nCould you please send a credit note for the price difference, or a corrected invoice at the agreed price?\n\nThank you for your cooperation.\n\nBest regards,\n\nAccounts Payable\nKestrel Auto Components",
+    "source": "llm"
+  }
+}

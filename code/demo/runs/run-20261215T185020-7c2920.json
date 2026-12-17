@@ -1,0 +1,68 @@
+{
+  "run_id": "run-20261215T185020-7c2920",
+  "case": {
+    "case_id": "UC1-T10",
+    "input": {
+      "invoice_id": "INV-23146"
+    }
+  },
+  "result": {
+    "case_id": "UC1-T10",
+    "invoice_id": "INV-23146",
+    "decision": "escalate",
+    "reason_code": "UNKNOWN_PO",
+    "other_reasons": [],
+    "amount": 18606.0,
+    "citations": [
+      "INV-23146",
+      "INV-23146-L1",
+      "INV-23146-L2",
+      "V-1008",
+      "PO-6915",
+      "AP-POL-6.2",
+      "AP-POL-8.1"
+    ],
+    "needs_human": true,
+    "trace_id": "tr-20261215T184854-3b04a3",
+    "explanation": "vendor_risk: Vendor V-1008 is active, no duplicate invoice was found, and the bank account was changed on 2023-07-27 (outside the 30-day window with total under ₹5,00,000). | orchestrator: PO PO-6915 on the invoice does not exist in our records",
+    "failed_lines": [],
+    "lines": [],
+    "plan": {
+      "specialists": [
+        "vendor_risk"
+      ],
+      "skipped": {
+        "receipt": "The PO does not exist (po_exists=false), making goods receipt and quantity verification impossible.",
+        "pricing": "The PO does not exist (po_exists=false), making price comparison against the PO impossible.",
+        "tax": "The PO does not exist (po_exists=false), so the invoice is escalated as UNKNOWN_PO and line-level checks are skipped."
+      },
+      "rationale": "Invoice INV-23146 references a PO that does not exist in the system (po_exists=false). Per policy, UNKNOWN_PO invoices are escalated immediately and only vendor_risk checks are performed.",
+      "source": "agent"
+    },
+    "specialists": {
+      "vendor_risk": {
+        "status": "ok",
+        "reason_codes": [],
+        "source": "agent",
+        "attempts": 1
+      }
+    },
+    "validator_override": [],
+    "mode": "agents",
+    "run_id": "run-20261215T185020-7c2920",
+    "approval": {
+      "status": "pending",
+      "run_id": "run-20261215T185020-7c2920",
+      "how": "approval step"
+    },
+    "usage": {
+      "model_calls": 4,
+      "tool_calls": 5,
+      "prompt_tokens": 3629,
+      "completion_tokens": 408,
+      "errors": 0,
+      "seconds": 85.85
+    }
+  },
+  "letter": null
+}
